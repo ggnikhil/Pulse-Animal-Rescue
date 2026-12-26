@@ -1,0 +1,278 @@
+/* Pulse design tokens (Tailwind CSS v4). Import once in main.jsx: import './theme.css' */
+@import url('https://fonts.googleapis.com/css2?family=Anton+SC&family=Inter:wght@400;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  /* Colors (Tailwind ke default colors band) */
+  --color-*: initial;
+  --color-cream: #FEF5E0;
+  --color-card: #FFFBF4;
+  --color-surface: #FEF5E0;
+  --color-on-surface: #303030;
+  --color-surface-container: #FFFBF4;
+  --color-on-surface-container: #303030;
+  --color-primary: #F26134;
+  --color-on-primary: #292929;
+  --color-ink: #303030;
+  --color-warm-brown: #372C24;
+  --color-muted: #5A4E45;
+  --color-outline: #303030;
+  --color-mustard: #D6A609;
+  --color-on-mustard: #303030;
+  --color-teal: #00AF90;
+  --color-on-teal: #303030;
+  --color-pink: #FA7894;
+  --color-on-pink: #303030;
+  --color-purple: #9D89FC;
+  --color-on-purple: #303030;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+
+  /* Fonts */
+  --font-*: initial;
+  --font-display: 'Anton SC', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Spacing: 1 unit = 4px, so p-4 = 16px, p-6 = 24px */
+  --spacing: 4px;
+
+  /* Component sizes: h-tap, w-sidebar, size-icon-md ... */
+  --spacing-tap: 48px;
+  --spacing-button-sm: 48px;
+  --spacing-button-primary: 56px;
+  --spacing-input: 48px;
+  --spacing-textarea: 112px;
+  --spacing-chip: 48px;
+  --spacing-icon-xs: 14px;
+  --spacing-icon-sm: 16px;
+  --spacing-icon-md: 20px;
+  --spacing-icon-lg: 24px;
+  --spacing-icon-xl: 32px;
+  --spacing-avatar-sm: 32px;
+  --spacing-avatar-md: 40px;
+  --spacing-avatar-lg: 48px;
+  --spacing-avatar-xl: 80px;
+  --spacing-dot: 10px;
+  --spacing-badge-count: 20px;
+  --spacing-header: 72px;
+  --spacing-bottom-nav: 64px;
+  --spacing-bottom-nav-space: 112px;
+  --spacing-sidebar: 256px;
+  --spacing-image-card: 176px;
+  --spacing-image-hero-mobile: 192px;
+  --spacing-image-hero-desktop: 320px;
+  --spacing-map-mobile: 288px;
+
+  /* Widths: max-w-form, max-w-text, max-w-page */
+  --container-form: 480px;
+  --container-text: 65ch;
+  --container-page: 1200px;
+
+  /* Radius (rounded-full aur rounded-none built-in hain) */
+  --radius-*: initial;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-input: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  /* Shadows */
+  --shadow-*: initial;
+  --shadow-button: -4px 4px 0 var(--color-ink);
+  --shadow-button-active: -2px 2px 0 var(--color-ink);
+  --shadow-card: -3px 3px 0 var(--color-ink);
+
+  --ease-surface: cubic-bezier(0.2, 0, 0, 1);
+
+  --breakpoint-*: initial;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+}
+
+/* Typography: type-title-lg, md:type-headline-hero ... */
+@utility type-headline-hero {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 72px;
+  line-height: 76px;
+  letter-spacing: 0.5px;
+}
+@utility type-headline-hero-mobile {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: 0.5px;
+}
+@utility type-headline-section {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 44px;
+  letter-spacing: 0.25px;
+}
+@utility type-headline-section-mobile {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: 0.25px;
+}
+@utility type-headline-subheading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: 0.25px;
+}
+@utility type-title-lg {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+}
+@utility type-title-md {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+@utility type-body-lg {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0;
+}
+@utility type-body-md {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0;
+}
+@utility type-label-md {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+}
+@utility type-label-sm {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+/* Borders */
+@utility border-base {
+  border-width: 1.5px;
+  border-style: solid;
+  border-color: var(--color-ink);
+}
+@utility border-dashed-base {
+  border-width: 1.5px;
+  border-style: dashed;
+  border-color: var(--color-ink);
+}
+
+/* Layers */
+@utility z-header { z-index: 30; }
+@utility z-bottom-nav { z-index: 40; }
+@utility z-modal { z-index: 50; }
+@utility z-toast { z-index: 60; }
+
+/* Mixins ke replacement */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@utility card {
+  background: var(--color-card);
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 24px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
+  border-radius: calc(infinity * 1px);
+  box-shadow: var(--shadow-button);
+  cursor: pointer;
+  transition: translate 100ms ease-out, box-shadow 100ms ease-out;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  &:active:not(:disabled) {
+    translate: -2px 2px;
+    box-shadow: var(--shadow-button-active);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+/* Report status: className="badge badge-pending" */
+@utility badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: calc(infinity * 1px);
+}
+@utility badge-pending {
+  background: var(--color-mustard);
+  color: var(--color-on-mustard);
+}
+@utility badge-accepted {
+  background: var(--color-purple);
+  color: var(--color-on-purple);
+}
+@utility badge-resolved {
+  background: var(--color-teal);
+  color: var(--color-on-teal);
+}
+@utility badge-urgent {
+  background: var(--color-error);
+  color: var(--color-on-error);
+}
