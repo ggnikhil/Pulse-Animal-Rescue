@@ -28,9 +28,8 @@ const Login = () => {
         <img
           src="/hide.jpeg"
           alt=""
-          className={`absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-200 ${
-            showPassword ? 'opacity-0' : 'opacity-100'
-          }`}
+          className={`absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-200 ${showPassword ? 'opacity-0' : 'opacity-100'
+            }`}
         />
       </div>
 

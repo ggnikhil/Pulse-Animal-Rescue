@@ -1,11 +1,15 @@
 import React from 'react'
+import Navbar from '../components/Navbar'
+import { Outlet } from 'react-router'
 
-const informerLayout = () => {
+
+const InformerLayout = () => {
   return (
     <div>
-      
+      <Navbar />
+      <Outlet />
     </div>
   )
 }
 
-export default informerLayout
+export default InformerLayout
