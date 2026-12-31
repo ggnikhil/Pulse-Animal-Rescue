@@ -3,13 +3,16 @@ import Login from '../features/auth/pages/Login.Jsx'
 import RegisterInfo from '../features/auth/pages/RegisterInfo.jsx'
 import RegisterInformer from '../features/informer/auth/pages/RegisterInformer.jsx'
 import RegisterNgo from '../features/ngo/auth/pages/RegisterNgo.jsx'
-import Dashboard from '../features/ngo/dashboard/pages/Dashboard.jsx'
-import InformerLayout from '../features/informer/informerLayout/pages/informerLayout.jsx'
-import InformerHomepage from '../features/informer/home/pages/InformerHomepage.jsx'
-import InformerReport from '../features/informer/report/pages/InformerReport.jsx'
+import { informerRouter } from '../features/informer/infomer.routes.jsx'
+import { ngoRouter } from '../features/ngo/ngo.routes.jsx'
+
 
 export const router = createBrowserRouter([
     
+    ...informerRouter,
+
+    ...ngoRouter,
+
     {
         path:"/login",
         element:<Login />
@@ -21,41 +24,8 @@ export const router = createBrowserRouter([
     {   
         path: "/informer/register",
          element: <RegisterInformer /> 
-    },
-    {   
-        path: "/ngo/register",
-        element: <RegisterNgo /> 
-    },
-
-
-    {
-        
-        path:"/",
-        element:<InformerLayout />,
-        children:[
-            {
-                index:true,
-                element:<InformerHomepage />
-            },
-            {
-                path:"/report",
-                element:<InformerReport />
-            }
-        ]
-
-    },
-
-
-    {
-        path:"/ngo",
-        element:<Dashboard />,
-        children:[
-            {
-                path:"/ngo/register",
-                element:<RegisterNgo />
-            }
-        ]
     }
+
 
 
 ])
