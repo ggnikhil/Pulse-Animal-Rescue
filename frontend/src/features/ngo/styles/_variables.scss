@@ -1,0 +1,40 @@
+// Shared NGO design tokens sourced from ngoDesign.md.
+$surface: #fff;
+$ink: #111827;
+$surface-subtle: #f3f4f6;
+$on-surface-subtle: #374151;
+$border: #e8eaed;
+$muted: #6b7280;
+$primary: #15803d;
+$on-primary: #fff;
+$primary-tint: #e8f7ee;
+$on-primary-tint: #15803d;
+$amber: #b45309;
+$amber-tint: #fef3c7;
+$red: #b91c1c;
+$red-tint: #fee2e2;
+$blue: #1d4ed8;
+$blue-tint: #dbeafe;
+
+$font-family: 'Inter', system-ui, sans-serif;
+$font-size-body: 15px;
+$font-size-label: 14px;
+$font-size-small: 12px;
+$font-size-title: 18px;
+$font-size-metric: 30px;
+
+$space-1: 4px;
+$space-2: 8px;
+$space-4: 16px;
+$space-6: 24px;
+$space-8: 32px;
+$space-section: 48px;
+$page-margin: 32px;
+$topbar-height: 52px;
+$sidebar-width: 260px;
+$nav-row-height: 44px;
+
+$radius-sm: 6px;
+$radius: 8px;
+$radius-full: 9999px;
+$state-change: 100ms ease-out;

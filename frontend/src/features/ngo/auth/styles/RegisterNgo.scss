@@ -1,0 +1,10 @@
+@use '../../styles/variables' as ngo;
+
+.ngo-registration {
+  color: ngo.$ink;
+  font-family: ngo.$font-family;
+}
+
+.ngo-registration :focus-visible {
+  outline-color: ngo.$primary;
+}

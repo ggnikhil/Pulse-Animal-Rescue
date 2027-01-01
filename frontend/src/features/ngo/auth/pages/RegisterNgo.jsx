@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowLeft, Eye, EyeOff, LocateFixed } from 'lucide-react'
 import AuthAnimals from '../../../shared/components/AuthAnimals'
+import '../styles/RegisterNgo.scss'
 
 const inputClass =
   'border-base focus-ring min-h-input w-full rounded-md bg-surface px-4 type-body-md text-ink'
@@ -87,7 +88,7 @@ const RegisterNgo = () => {
   }
 
   return (
-    <main className="grid min-h-dvh bg-card lg:h-dvh lg:grid-cols-2 lg:grid-rows-1">
+    <main className="ngo-registration grid min-h-dvh bg-card lg:h-dvh lg:grid-cols-2 lg:grid-rows-1">
       
       
       <AuthAnimals showPassword={showPassword} />

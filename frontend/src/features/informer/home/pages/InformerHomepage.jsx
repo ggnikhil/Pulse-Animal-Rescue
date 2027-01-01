@@ -12,6 +12,7 @@ import Footer from '../components/Footer'
 const InformerHomepage = () => {
   return (
     <div className="min-h-screen bg-surface">
+      <Navbar />
 
       <main
         id="top"

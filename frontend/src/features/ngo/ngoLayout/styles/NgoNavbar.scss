@@ -1,0 +1,39 @@
+@use '../../styles/variables' as ngo;
+
+.ngo-topbar {
+  height: ngo.$topbar-height;
+  padding: 0 ngo.$space-6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid ngo.$border;
+  background: ngo.$surface;
+}
+
+.ngo-brand-group,
+.ngo-brand,
+.ngo-profile {
+  display: flex;
+  align-items: center;
+}
+
+.ngo-brand-group { gap: ngo.$space-4; min-width: 0; }
+.ngo-brand { gap: ngo.$space-2; color: ngo.$ink; text-decoration: none; font-size: 16px; font-weight: 600; }
+.ngo-brand-mark { width: 28px; height: 28px; display: grid; place-items: center; color: ngo.$on-primary; background: ngo.$primary; border-radius: ngo.$radius; }
+.ngo-organization { padding: 3px 10px; color: ngo.$on-surface-subtle; background: ngo.$surface-subtle; border: 1px solid ngo.$border; border-radius: ngo.$radius-sm; font-size: ngo.$font-size-small; line-height: 16px; }
+.ngo-profile { gap: 10px; font-size: ngo.$font-size-label; font-weight: 500; }
+.ngo-avatar { width: 28px; height: 28px; display: grid; place-items: center; color: ngo.$on-primary-tint; background: ngo.$primary-tint; border: 1px solid ngo.$border; border-radius: ngo.$radius-full; font-size: ngo.$font-size-small; }
+
+.ngo-brand:focus-visible {
+  outline: 2px solid ngo.$primary;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .ngo-topbar { padding: 0 ngo.$space-4; }
+  .ngo-organization { display: none; }
+}
+
+@media (max-width: 400px) {
+  .ngo-profile > span:last-child { display: none; }
+}

@@ -1,0 +1,91 @@
+@use '../../styles/variables' as ngo;
+
+.ngo-shell {
+  min-height: 100vh;
+  color: ngo.$ink;
+  background: ngo.$surface;
+  font-family: ngo.$font-family;
+}
+
+.ngo-body {
+  min-height: calc(100vh - ngo.$topbar-height);
+  display: flex;
+}
+
+.ngo-main {
+  min-width: 0;
+  flex: 1;
+  padding: ngo.$page-margin;
+  background: ngo.$surface;
+}
+
+.ngo-sidebar {
+  width: ngo.$sidebar-width;
+  flex: 0 0 ngo.$sidebar-width;
+  padding: ngo.$space-2 ngo.$space-2 + ngo.$space-1;
+  border-right: 1px solid ngo.$border;
+  background: ngo.$surface;
+}
+
+.ngo-module-list {
+  display: flex;
+  flex-direction: column;
+  gap: ngo.$space-1;
+}
+
+.ngo-module {
+  min-height: ngo.$nav-row-height;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  color: ngo.$muted;
+  border-radius: ngo.$radius;
+  text-decoration: none;
+  font-size: ngo.$font-size-label;
+  font-weight: 500;
+  transition: color ngo.$state-change, background-color ngo.$state-change;
+
+  &:hover {
+    color: ngo.$ink;
+    background: ngo.$surface-subtle;
+  }
+
+  &.is-active {
+    color: ngo.$on-primary-tint;
+    background: ngo.$primary-tint;
+  }
+
+  &:focus-visible {
+    outline: 2px solid ngo.$primary;
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ngo-main { padding: ngo.$space-6 ngo.$space-4; }
+
+  .ngo-sidebar {
+    width: 68px;
+    flex-basis: 68px;
+    padding: ngo.$space-2;
+  }
+
+  .ngo-module {
+    justify-content: center;
+    padding: 0;
+
+    span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ngo-module { transition: none; }
+}
