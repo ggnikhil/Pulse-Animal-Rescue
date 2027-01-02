@@ -1,59 +1,51 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowLeft, Hospital, MapPin, Navigation, Phone } from 'lucide-react'
+import { ArrowLeft, Hospital, MapPin, Navigation, Phone, UserRound } from 'lucide-react'
 
 const ngos = [
-  { id: 1, name: 'Paws Care NGO', address: '14th Rd, Bandra West', distance: '1.4 km', eta: '6 mins', status: 'Open', phone: '+919820411223', left: '24%', top: '24%' },
-  { id: 2, name: 'Bandra Animal Welfare', address: 'Hill Rd, Bandra West', distance: '2.1 km', eta: '9 mins', status: 'Open', phone: '+919820422334', left: '72%', top: '64%' },
-  { id: 3, name: 'Khar Stray Aid', address: '16th Rd, Khar West', distance: '3.4 km', eta: '14 mins', status: 'Open', phone: '+919820433445', left: '76%', top: '22%' },
-  { id: 4, name: 'Juhu Critter Care', address: 'Juhu Tara Rd, Santacruz', distance: '5.2 km', eta: '21 mins', status: 'Closed', phone: '+919820444556', left: '22%', top: '76%' },
+  { id: 1, name: 'Paws Care NGO', address: '14th Rd, Bandra West', distance: '1.4 km', eta: '6 mins', status: 'Open', phone: '+919820411223', left: '25%', top: '24%' },
+  { id: 2, name: 'Bandra Animal Welfare', address: 'Hill Rd, Bandra West', distance: '2.1 km', eta: '9 mins', status: 'Open', phone: '+919820422334', left: '71%', top: '64%' },
+  { id: 3, name: 'Khar Stray Aid', address: '16th Rd, Khar West', distance: '3.4 km', eta: '14 mins', status: 'Open', phone: '+919820433445', left: '74%', top: '23%' },
+  { id: 4, name: 'Juhu Critter Care', address: 'Juhu Tara Rd, Santacruz', distance: '5.2 km', eta: '21 mins', status: 'Closed', phone: '+919820444556', left: '22%', top: '75%' },
 ]
+
+const icon = 'material-symbols-outlined inline-block align-middle leading-none'
 
 function NearbyMap({ selectedNgo, onSelect }) {
   return (
-    <section className="relative h-[330px] w-full shrink-0 overflow-hidden rounded-lg border-base bg-cream lg:h-[min(64vh,560px)]" aria-label="Map of nearby NGOs">
-      <svg viewBox="0 0 360 330" preserveAspectRatio="xMidYMid slice" className="block h-full w-full" aria-hidden="true">
-        <rect width="360" height="330" className="fill-cream" />
-        <g className="fill-mustard/15 stroke-ink/10" strokeWidth="1">
-          <rect x="20" y="20" width="76" height="58" rx="6" />
-          <rect x="128" y="22" width="90" height="54" rx="6" />
-          <rect x="248" y="18" width="92" height="62" rx="6" />
-          <rect x="22" y="114" width="84" height="72" rx="6" />
-          <rect x="142" y="118" width="80" height="66" rx="6" />
-          <rect x="252" y="116" width="86" height="70" rx="6" />
-          <rect x="24" y="220" width="92" height="84" rx="6" />
-          <rect x="150" y="222" width="76" height="80" rx="6" />
-          <rect x="256" y="220" width="84" height="82" rx="6" />
-        </g>
-        <g fill="var(--color-card)" aria-hidden="true">
-          <path d="M0 96 360 92v16L0 112z" />
-          <path d="m0 202 360 2v14L0 218z" />
-          <path d="m112 0 14 0 4 330h-14z" />
-          <path d="m232 0 14 0 4 330h-14z" />
-        </g>
-        <g className="fill-warm-brown" fontFamily="Inter, sans-serif" fontSize="9" fontWeight="600">
-          <text x="16" y="99">14th Rd, Bandra West</text>
-          <text x="16" y="205">Hill Rd</text>
-        </g>
+    <section className="relative h-[250px] w-full shrink-0 overflow-hidden bg-[#f9eed7] sm:h-[300px] lg:h-full lg:min-h-0 lg:w-[70%]" aria-label="Map of nearby NGOs">
+      <svg viewBox="0 0 1000 880" preserveAspectRatio="xMidYMid slice" className="block h-full w-full" aria-hidden="true">
+        <rect width="1000" height="880" fill="#F9EED7" />
       </svg>
 
-      <div className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1">
-        <span className="inline-flex size-10 items-center justify-center rounded-full border-base bg-primary text-on-primary">
-          <Navigation className="size-icon-md" aria-hidden="true" />
-        </span>
-        <span className="rounded-full border-base bg-card px-2 py-0.5 type-label-sm">You</span>
+      <div className="absolute left-3 top-3 z-10 flex items-center gap-2 rounded-full border-base bg-card/95 px-3 py-2 type-label-sm text-ink lg:left-4 lg:top-4 lg:gap-3.5">
+        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-primary" />You</span><span className="text-ink/30">·</span>
+        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-teal" />Selected NGO</span>
       </div>
 
-      {ngos.map((ngo) => <button
-        key={ngo.id}
-        type="button"
-        aria-label={`NGO ${ngo.id}: ${ngo.name}`}
-        aria-pressed={selectedNgo === ngo.id}
-        onClick={() => onSelect(ngo.id)}
-        style={{ left: ngo.left, top: ngo.top }}
-        className={`absolute inline-flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-base type-title-md focus-ring ${selectedNgo === ngo.id ? 'bg-teal text-on-teal' : 'bg-card text-ink'}`}
-      >{ngo.id}</button>)}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1">
+        <span className="inline-flex size-11 items-center justify-center rounded-full border-base bg-primary text-on-primary shadow-sm lg:size-12"><Navigation className="size-icon-md lg:size-icon-lg" aria-hidden="true" /></span>
+        <span className="rounded-full border-base bg-card px-2.5 py-0.5 type-label-sm">You</span>
+      </div>
+
+      {ngos.map((ngo) => <button key={ngo.id} type="button" aria-label={`NGO ${ngo.id}: ${ngo.name}`} aria-pressed={selectedNgo === ngo.id} onClick={() => onSelect(ngo.id)} style={{ left: ngo.left, top: ngo.top }} className={`absolute z-10 inline-flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-base type-title-md shadow-sm transition-transform hover:scale-105 focus-ring lg:size-11 ${selectedNgo === ngo.id ? 'bg-teal text-on-teal' : 'bg-card text-ink'}`}>{ngo.id}</button>)}
     </section>
+  )
+}
+
+function NgoCard({ ngo, selectedNgo, onSelect }) {
+  const selected = selectedNgo === ngo.id
+  return (
+    <article className={`rounded-xl border-base p-3.5 transition-colors ${selected ? 'bg-primary/10 ring-2 ring-ink' : 'bg-card'}`}>
+      <button type="button" onClick={() => onSelect(ngo.id)} aria-pressed={selected} className="flex w-full items-start justify-between gap-2.5 text-left">
+        <span className="flex min-w-0 flex-1 items-start gap-2.5">
+          <span className={`inline-flex size-8 shrink-0 items-center justify-center rounded-full border-base type-title-md ${selected ? 'bg-teal text-on-teal' : 'bg-cream text-ink'}`}>{ngo.id}</span>
+          <span className="min-w-0 flex-1"><span className="block type-title-md">{ngo.name}</span><span className="block type-label-sm text-warm-brown">{ngo.address}</span><span className="mt-0.5 block type-label-sm tabular-nums text-ink">{ngo.distance} · {ngo.eta}</span></span>
+        </span>
+        <span className={`inline-flex shrink-0 items-center gap-1 rounded-full border-base px-2.5 py-0.5 type-label-sm ${ngo.status === 'Open' ? 'bg-teal/20 text-ink' : 'bg-cream text-muted'}`}>{ngo.status === 'Open' && <Hospital className="size-icon-xs" aria-hidden="true" />}{ngo.status}</span>
+      </button>
+      <a href={`tel:${ngo.phone}`} className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border-base bg-teal type-label-md text-on-teal focus-ring lg:h-10"><Phone className="size-icon-md" aria-hidden="true" />Call</a>
+    </article>
   )
 }
 
@@ -61,47 +53,32 @@ export default function NearestNgos() {
   const [selectedNgo, setSelectedNgo] = useState(1)
 
   return (
-    <div className="min-h-screen bg-cream text-ink">
-      <main className="mx-auto flex w-full max-w-page flex-col gap-4 px-4 py-4 md:px-6 lg:gap-5 lg:px-8 lg:py-8">
-        <header className="flex items-center gap-3">
-          <Link to="/track-rescue" aria-label="Back to track rescue" className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border-base bg-card focus-ring">
-            <ArrowLeft className="size-icon-md" aria-hidden="true" />
-          </Link>
-          <h1 className="type-headline-section-mobile md:type-headline-section">NEAREST NGOs</h1>
-        </header>
-
-        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-6">
-          <NearbyMap selectedNgo={selectedNgo} onSelect={setSelectedNgo} />
-
-          <section className="flex min-w-0 flex-col gap-3 pb-4" aria-labelledby="nearby-ngos-heading">
-            <div className="flex items-center justify-between gap-2">
-              <h2 id="nearby-ngos-heading" className="type-label-sm uppercase tracking-wider text-warm-brown">Sorted by distance</h2>
-              <span className="type-label-sm text-muted">Tap a pin to highlight</span>
-            </div>
-
-            {ngos.map((ngo) => <article
-              key={ngo.id}
-              className={`flex flex-col gap-3 rounded-lg border-base p-3.5 transition-colors ${selectedNgo === ngo.id ? 'bg-primary/10' : 'bg-card'}`}
-            >
-              <div className="flex items-start justify-between gap-2.5">
-                <div className="flex min-w-0 flex-1 items-start gap-2.5">
-                  <span className={`inline-flex size-8 shrink-0 items-center justify-center rounded-full border-base type-title-md ${selectedNgo === ngo.id ? 'bg-teal text-on-teal' : 'bg-cream text-ink'}`}>{ngo.id}</span>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="type-title-md">{ngo.name}</h3>
-                    <p className="type-label-sm text-warm-brown">{ngo.address}</p>
-                    <p className="mt-0.5 type-label-sm tabular-nums text-ink">{ngo.distance} · {ngo.eta}</p>
-                  </div>
-                </div>
-                <span className={`inline-flex shrink-0 items-center gap-1 rounded-full border-base px-2.5 py-0.5 type-label-sm ${ngo.status === 'Open' ? 'bg-teal/20 text-ink' : 'bg-cream text-muted'}`}>
-                  {ngo.status === 'Open' && <Hospital className="size-icon-xs" aria-hidden="true" />}{ngo.status}
-                </span>
-              </div>
-              <a href={`tel:${ngo.phone}`} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border-base bg-teal type-label-md text-on-teal focus-ring">
-                <Phone className="size-icon-md" aria-hidden="true" />Call
-              </a>
-            </article>)}
-          </section>
+    <div className="flex min-h-screen flex-col bg-cream text-ink lg:h-dvh lg:min-h-0 lg:overflow-hidden">
+      <header className="shrink-0 border-b-[1.5px] border-ink bg-cream">
+        <div className="flex items-center justify-between gap-3 px-4 py-3 lg:px-6">
+          <div className="flex min-w-0 items-center gap-3 lg:gap-3.5">
+            <Link to="/track-rescue" aria-label="Back to Track Rescue" className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border-base bg-card focus-ring"><ArrowLeft className="size-icon-md" aria-hidden="true" /></Link>
+            <span className="hidden size-9 shrink-0 items-center justify-center rounded-full border-base bg-primary text-on-primary lg:inline-flex"><Hospital className="size-icon-md" aria-hidden="true" /></span>
+            <div className="min-w-0"><h1 className="type-headline-section-mobile leading-none tracking-wide lg:type-headline-subheading">NEAREST NGOs</h1><p className="mt-1 type-label-sm text-warm-brown">Bandra West <span className="hidden sm:inline">· Tap a pin on the map or select a card to call</span></p></div>
+          </div>
+          <div className="flex shrink-0 items-center gap-3">
+            <span className="hidden rounded-full border-base bg-card px-3 py-1.5 type-label-sm tabular-nums sm:inline-flex">4 NGOs nearby</span>
+            <span className="hidden items-center gap-1.5 rounded-full border-base bg-mustard px-3 py-1.5 type-label-sm lg:inline-flex"><UserRound className="size-icon-xs" aria-hidden="true" />Aarav M.</span>
+          </div>
         </div>
+      </header>
+
+      <main className="flex min-h-0 flex-1 flex-col lg:flex-row">
+        <NearbyMap selectedNgo={selectedNgo} onSelect={setSelectedNgo} />
+        <aside className="flex min-h-0 w-full flex-col border-t-[1.5px] border-ink bg-cream lg:w-[30%] lg:border-l-[1.5px] lg:border-t-0" aria-label="Nearest NGOs list">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b-[1.5px] border-ink/15 px-4 py-3.5">
+            <h2 className="type-label-sm uppercase tracking-wider text-warm-brown">Sorted by distance</h2>
+            <span className="type-label-sm text-muted">Tap a pin to highlight</span>
+          </div>
+          <div className="flex flex-col gap-3 p-4 lg:flex-1 lg:overflow-y-auto">
+            {ngos.map((ngo) => <NgoCard key={ngo.id} ngo={ngo} selectedNgo={selectedNgo} onSelect={setSelectedNgo} />)}
+          </div>
+        </aside>
       </main>
     </div>
   )

@@ -27,10 +27,29 @@ const rescueSteps = [
 const badge = 'border-base inline-flex shrink-0 items-center justify-center rounded-full'
 const roundAction = 'flex flex-col items-center gap-1.5 rounded-lg py-1 focus-ring'
 
-export function RescueMap() {
+export function RescueMap({ showStatus = true }) {
   return (
     <div className="absolute inset-0 z-0 overflow-hidden bg-cream lg:relative lg:inset-auto lg:h-full lg:min-h-0 lg:flex-1" aria-label="Map showing Scout route to the animal">
-      <svg viewBox="0 0 390 884" preserveAspectRatio="none" className="block h-full w-full" aria-hidden="true">
+      <svg viewBox="0 0 1000 880" preserveAspectRatio="xMidYMid slice" className="hidden h-full w-full lg:block" aria-hidden="true">
+        <rect width="1000" height="880" fill="#F9EED7" />
+        <path d="M-10 120L210 120L235 280L-10 300ZM740 380L1010 360L1010 560L725 560Z" fill="#E8EED9" />
+        <rect x="64" y="565" width="190" height="150" rx="18" fill="#E8EED9" />
+        <g fill="#F2E2C4" stroke="#E2CEA9" strokeWidth="1.5">
+          <rect x="290" y="95" width="110" height="68" rx="8" /><rect x="430" y="88" width="128" height="76" rx="8" /><rect x="680" y="102" width="142" height="88" rx="8" />
+          <rect x="280" y="218" width="126" height="74" rx="8" /><rect x="442" y="210" width="96" height="86" rx="8" /><rect x="690" y="230" width="136" height="78" rx="8" />
+          <rect x="52" y="340" width="144" height="94" rx="8" /><rect x="235" y="352" width="108" height="82" rx="8" /><rect x="440" y="328" width="138" height="90" rx="8" />
+          <rect x="42" y="458" width="168" height="84" rx="8" /><rect x="330" y="472" width="124" height="76" rx="8" /><rect x="318" y="610" width="148" height="90" rx="8" /><rect x="512" y="604" width="136" height="96" rx="8" /><rect x="705" y="616" width="150" height="86" rx="8" />
+        </g>
+        <g fill="none" stroke="#FFFBF4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M0 185L1000 172M0 412L1000 398M0 742L1000 732M262 0L248 880M632 0L616 880" strokeWidth="16" />
+          <path d="M-10 315Q320 306 540 294T1010 272M-10 572L1010 572M432 0L418 880" strokeWidth="26" />
+        </g>
+        <g fill="none" stroke="#D5BF9B" strokeWidth="1.5"><path d="M-10 303Q320 294 540 282T1010 260M-10 327Q320 318 540 306T1010 284M-10 560L1010 560M-10 584L1010 584" /></g>
+        <circle cx="424" cy="572" r="36" fill="#FFFBF4" stroke="#D5BF9B" strokeWidth="2" /><circle cx="424" cy="572" r="16" fill="#E8EED9" stroke="#D5BF9B" strokeWidth="1.5" />
+        <g fontFamily="Inter, sans-serif" fontSize="13" fontWeight="600" fill="#7D6F63"><text x="115" y="310" transform="rotate(-1.5 115 310)">Pali Hill Rd</text><text x="695" y="294" transform="rotate(-2 695 294)">Zig Zag Rd</text><text x="110" y="577">Carter Rd</text></g>
+        <path d="M275 568L424 568L430 302L692 288L696 208" fill="none" stroke="#F26134" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <svg viewBox="0 0 390 884" preserveAspectRatio="none" className="block h-full w-full lg:hidden" aria-hidden="true">
         <rect width="390" height="884" className="fill-cream" />
         <path d="M-10 140h115l13 110H-10zm285 190 125-12v127H268zM24 455h96v84H24z" className="fill-teal/15" />
         <g className="fill-mustard/15 stroke-ink/10" strokeWidth="1">
@@ -51,12 +70,23 @@ export function RescueMap() {
         </g>
       </svg>
 
-      <div className="absolute left-[22%] top-[44%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
+      <div className="absolute left-[22%] top-[44%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center lg:hidden">
         <span className={`${badge} size-11 bg-teal text-on-teal`}><Bike className="size-icon-lg" aria-hidden="true" /></span>
       </div>
-      <div className="absolute left-[68%] top-[20%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1">
+      <div className="absolute left-[68%] top-[20%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 lg:hidden">
         <span className={`${badge} size-11 bg-primary text-on-primary`}><PawPrint className="size-icon-lg" aria-hidden="true" /></span>
         <span className={`${badge} bg-card px-2 py-0.5 type-label-sm`}>Animal</span>
+      </div>
+      {showStatus && <div className="absolute left-4 top-4 z-10 hidden items-center gap-2.5 rounded-full border-base bg-card px-4 py-2 lg:flex">
+        <span className="size-2.5 rounded-full bg-primary" aria-hidden="true" /><p className="type-title-md">Scout is on the way · 6 mins</p>
+      </div>}
+      <div className="pointer-events-none absolute left-[27.5%] top-[62%] z-10 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 lg:flex">
+        <span className={`${badge} size-12 bg-teal text-on-teal shadow-sm`}><Bike className="size-icon-lg" aria-hidden="true" /></span>
+        <span className={`${badge} bg-card px-2.5 py-0.5 type-label-sm`}>Rahul S.</span>
+      </div>
+      <div className="pointer-events-none absolute left-[69.5%] top-[21%] z-10 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 lg:flex">
+        <span className={`${badge} size-12 bg-primary text-on-primary shadow-sm`}><PawPrint className="size-icon-lg" aria-hidden="true" /></span>
+        <span className={`${badge} bg-card px-2.5 py-0.5 type-label-sm`}>Animal</span>
       </div>
     </div>
   )
@@ -143,8 +173,18 @@ export default function TrackRescueOnTheWay() {
   const [expanded, setExpanded] = useState(false)
   const [overlay, setOverlay] = useState(null)
 
-  return <div className="relative flex min-h-dvh w-full flex-col justify-between overflow-hidden bg-cream lg:h-dvh lg:min-h-0 lg:flex-row">
-    <RescueMap />
+  return <div className="relative flex min-h-dvh w-full flex-col justify-between overflow-hidden bg-cream lg:h-dvh lg:min-h-0">
+    <header className="relative z-30 hidden shrink-0 items-center justify-between gap-4 border-b-[1.5px] border-ink bg-cream px-6 py-3 lg:flex">
+      <div className="flex min-w-0 items-center gap-3.5">
+        <Link to="/" aria-label="Back to Pulse Home" className={`${badge} size-10 bg-card focus-ring`}><ArrowLeft className="size-icon-md" /></Link>
+        <span className={`${badge} size-9 bg-primary text-on-primary`}><PawPrint className="size-icon-md" aria-hidden="true" /></span>
+        <div className="min-w-0"><h1 className="type-headline-subheading leading-none tracking-wide">TRACK RESCUE</h1><p className="mt-0.5 type-label-sm text-warm-brown">Live route · Rahul S. is on the way</p></div>
+      </div>
+      <div className="flex shrink-0 items-center gap-3"><span className={`${badge} bg-card px-3 py-1.5 type-label-sm tabular-nums`}>Case #PL-1042</span><span className={`${badge} gap-1.5 bg-mustard px-3 py-1.5 type-label-sm`}><UserRound className="size-icon-xs" aria-hidden="true" />Aarav M.</span></div>
+    </header>
+
+    <main className="relative flex min-h-0 flex-1 flex-col lg:flex-row">
+      <RescueMap />
 
     <header className="relative z-20 flex items-center gap-2.5 px-4 pt-4 lg:hidden">
       <Link to="/track-rescue" aria-label="Back to tracking" className={`${badge} size-10 bg-card focus-ring`}><ArrowLeft className="size-icon-md" /></Link>
@@ -166,16 +206,18 @@ export default function TrackRescueOnTheWay() {
       {expanded && <div id="mobile-rescue-details" className="flex flex-col gap-3.5"><Timeline compact /><SafetyAndReport /></div>}
     </section>
 
-    <aside aria-label="Rescue tracking details" className="relative z-20 hidden h-full w-[min(100%,30rem)] shrink-0 flex-col gap-3 overflow-y-auto border-l border-ink/20 bg-card p-4 lg:flex xl:gap-3.5 xl:p-5">
-      <header className="flex items-center gap-2.5">
-        <Link to="/track-rescue" aria-label="Back to tracking" className={`${badge} size-10 bg-cream focus-ring`}><ArrowLeft className="size-icon-md" /></Link>
-        <div className="min-w-0 flex-1"><p className="type-label-sm text-warm-brown">CASE #PL-1042</p><h1 className="truncate type-title-lg">Scout is on the way</h1></div>
-        <span className={`${badge} bg-primary px-2.5 py-1 type-label-sm tabular-nums text-on-primary`}>6 mins</span>
-      </header>
-      <ScoutDetails onOpenChat={() => setOverlay('chat')} onOpenAi={() => setOverlay('ai')} />
-      <Timeline compact />
-      <SafetyAndReport />
+    <aside aria-label="Rescue tracking details" className="relative z-20 hidden h-full w-full shrink-0 flex-col gap-3 overflow-y-auto border-t-[1.5px] border-ink bg-cream p-4 lg:flex lg:w-[30%] lg:border-l-[1.5px] lg:border-t-0 xl:gap-3.5 xl:p-5">
+      <div className="flex flex-col gap-3.5">
+        <section className="border-base flex flex-col gap-3.5 rounded-xl bg-card p-4"><ScoutDetails onOpenChat={() => setOverlay('chat')} onOpenAi={() => setOverlay('ai')} /></section>
+        <section className="border-base flex flex-col gap-2 rounded-xl bg-card p-3.5">
+          <div className="flex items-center justify-between gap-2"><div className="min-w-0"><p className="type-title-md">On the way</p><p className="type-label-sm text-warm-brown">Scout is coming to you</p></div><span className={`${badge} bg-primary px-2.5 py-0.5 type-label-sm tabular-nums text-on-primary`}>6 mins</span></div>
+          <div className="grid grid-cols-5 gap-1.5 pt-0.5" aria-label="Step 3 of 5"><span className="h-1.5 rounded-full bg-teal" /><span className="h-1.5 rounded-full bg-teal" /><span className="h-1.5 rounded-full bg-primary" /><span className="h-1.5 rounded-full bg-ink/15" /><span className="h-1.5 rounded-full bg-ink/15" /></div>
+        </section>
+        <Timeline />
+        <SafetyAndReport />
+      </div>
     </aside>
+    </main>
 
     {overlay && <ContactOverlay type={overlay} onClose={() => setOverlay(null)} />}
   </div>
